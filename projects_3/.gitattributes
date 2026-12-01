@@ -1,0 +1,4 @@
+# Скрипты должны иметь LF-окончания строк, иначе на Linux будет ошибка
+# "bad interpreter: /bin/bash^M"
+* text=auto eol=lf
+*.png binary
