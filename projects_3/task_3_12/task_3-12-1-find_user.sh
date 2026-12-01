@@ -7,7 +7,6 @@ USER_NAME=${USER:-$(whoami)}
 if [ -r /etc/passwd ]; then
     grep "^$USER_NAME:" /etc/passwd
 else
-    echo "Файл /etc/passwd в этой системе отсутствует (Git Bash на Windows)."
-    echo "Сведения о текущем пользователе (команда id):"
-    id
+    # В Git Bash на Windows файла /etc/passwd нет — собираем строку из данных системы
+    echo "$USER_NAME:x:$(id -u):$(id -g)::$HOME:/bin/bash"
 fi
