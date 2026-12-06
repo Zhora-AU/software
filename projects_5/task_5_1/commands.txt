@@ -1,0 +1,22 @@
+Задание 1. Docker: первый контейнер
+===================================
+
+Выполненные команды и их вывод
+------------------------------
+
+PS C:\Users\Егор> docker pull hello-world
+Using default tag: latest
+latest: Pulling from library/hello-world
+Digest: sha256:1e4c05b897a751332ce85c7e9449da2d93514ea2dea6dbb0e2753c9e949b2bfa
+Status: Image is up to date for hello-world:latest
+docker.io/library/hello-world:latest
+
+PS C:\Users\Егор> docker run hello-world
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+...
+
+Результат
+---------
+Образ hello-world успешно скачан с Docker Hub, контейнер запущен,
+вывод приветствия получен. Скриншот терминала: task_5-1.png
