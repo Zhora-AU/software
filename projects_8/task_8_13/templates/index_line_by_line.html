@@ -49,19 +49,49 @@
   </div> <!-- Закрывает обёртку раскладки -->
   <footer class="site-footer"> <!-- Семантический подвал страницы -->
     <div class="footer-inner"> <!-- Внутренняя обёртка подвала: выстраивает котика, подпись и бейдж в ряд -->
-      <svg class="cat" viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="Котик"> <!-- Встроенная векторная картинка котика; role и aria-label делают её доступной -->
-        <path d="M12 27 L10 8 L27 19 Z" fill="#F4A261"></path> <!-- Рисует левое ухо котика треугольником -->
-        <path d="M52 27 L54 8 L37 19 Z" fill="#F4A261"></path> <!-- Рисует правое ухо котика треугольником -->
-        <ellipse cx="32" cy="36" rx="22" ry="19" fill="#F4A261"></ellipse> <!-- Рисует голову котика овалом -->
-        <circle cx="24" cy="34" r="2.6" fill="#1F2933"></circle> <!-- Рисует левый глаз котика -->
-        <circle cx="40" cy="34" r="2.6" fill="#1F2933"></circle> <!-- Рисует правый глаз котика -->
-        <path d="M29 41 Q32 44 35 41" stroke="#1F2933" stroke-width="2" fill="none" stroke-linecap="round"></path> <!-- Рисует улыбку котика кривой линией -->
-        <path d="M8 38 H18 M8 43 H18 M46 38 H56 M46 43 H56" stroke="#1F2933" stroke-width="1.4" opacity="0.55" stroke-linecap="round"></path> <!-- Рисует усы котика четырьмя линиями -->
-      </svg> <!-- Закрывает SVG-котика -->
+      <button type="button" class="cat-btn" id="cat-btn" aria-label="Нажмите на котика" title="Нажмите на котика"> <!-- Котик сделан кнопкой: по клику JavaScript открывает модальное окно; id нужен для поиска элемента -->
+        <svg class="cat" viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="Котик"> <!-- Встроенная векторная картинка котика; role и aria-label делают её доступной -->
+          <path d="M12 27 L10 8 L27 19 Z" fill="#F4A261"></path> <!-- Рисует левое ухо котика треугольником -->
+          <path d="M52 27 L54 8 L37 19 Z" fill="#F4A261"></path> <!-- Рисует правое ухо котика треугольником -->
+          <ellipse cx="32" cy="36" rx="22" ry="19" fill="#F4A261"></ellipse> <!-- Рисует голову котика овалом -->
+          <circle cx="24" cy="34" r="2.6" fill="#1F2933"></circle> <!-- Рисует левый глаз котика -->
+          <circle cx="40" cy="34" r="2.6" fill="#1F2933"></circle> <!-- Рисует правый глаз котика -->
+          <path d="M29 41 Q32 44 35 41" stroke="#1F2933" stroke-width="2" fill="none" stroke-linecap="round"></path> <!-- Рисует улыбку котика кривой линией -->
+          <path d="M8 38 H18 M8 43 H18 M46 38 H56 M46 43 H56" stroke="#1F2933" stroke-width="1.4" opacity="0.55" stroke-linecap="round"></path> <!-- Рисует усы котика четырьмя линиями -->
+        </svg> <!-- Закрывает SVG-котика -->
+      </button> <!-- Закрывает кнопку с котиком -->
       <span>task 8-13 · Flask + SQLAlchemy + PostgreSQL + matplotlib</span> <!-- Текстовая подпись проекта -->
       <span class="meme-67" title="мем 6-7">6-7</span> <!-- Маленький бейдж с мемом 6-7; title показывает подсказку при наведении -->
     </div> <!-- Закрывает внутреннюю обёртку подвала -->
   </footer> <!-- Закрывает подвал -->
+  <dialog id="cat-dialog" class="cat-dialog" aria-label="Сообщение от котика"> <!-- Нативное модальное окно браузера; id нужен JavaScript, чтобы открыть его через showModal -->
+    <div class="dialog-card"> <!-- Карточка внутри диалога: белый фон, отступы, тень и анимация появления -->
+      <div class="dialog-step" data-step="ask"> <!-- Первый шаг диалога: просьба поставить зачёт; data-step помогает показать нужный шаг -->
+        <p class="dialog-kicker">Письмо от котика</p> <!-- Маленькая подпись над заголовком -->
+        <h2 class="dialog-title">Александр Игоревич!</h2> <!-- Обращение к преподавателю -->
+        <p class="dialog-text">Поставьте, пожалуйста, этому обалдую зачёт, я уже за*бался за него таски выполнять, он ещё и ругается на меня.</p> <!-- Основной шуточный текст просьбы -->
+        <p class="dialog-sign">— Ваш товарищ Дипсик</p> <!-- Подпись отправителя -->
+        <div class="dialog-actions"> <!-- Контейнер для кнопок выбора, выстраивает их в ряд -->
+          <button type="button" class="dialog-btn primary" data-cat-choice="yes">Ладно, зачёт.</button> <!-- Кнопка согласия; data-cat-choice="yes" говорит JavaScript показать радостный смайлик -->
+          <button type="button" class="dialog-btn" data-cat-choice="no">Нет, пусть страдает!</button> <!-- Кнопка отказа; data-cat-choice="no" говорит JavaScript показать второй шаг с уговорами -->
+        </div> <!-- Закрывает контейнер кнопок первого шага -->
+      </div> <!-- Закрывает первый шаг диалога -->
+      <div class="dialog-step" data-step="beg" hidden> <!-- Второй шаг диалога; hidden скрывает его до нажатия «Нет, пусть страдает!» -->
+        <p class="dialog-kicker">Котик в панике</p> <!-- Маленькая подпись над текстом второго шага -->
+        <p class="dialog-text">Нееет, он же меня заставит вам на все посты дизлайки ставить, пощадите!</p> <!-- Текст уговоров котика -->
+        <div class="dialog-actions"> <!-- Контейнер для кнопки второго шага -->
+          <button type="button" class="dialog-btn primary" data-cat-choice="spare">Ладно, щажу.</button> <!-- Кнопка пощады; data-cat-choice="spare" говорит JavaScript показать радостный смайлик -->
+        </div> <!-- Закрывает контейнер кнопки второго шага -->
+      </div> <!-- Закрывает второй шаг диалога -->
+      <div class="dialog-step" data-step="happy" hidden> <!-- Третий шаг диалога; hidden скрывает его до согласия -->
+        <div class="happy-face" aria-hidden="true">😊</div> <!-- Радостный смайлик; aria-hidden скрывает эмодзи от скринридеров -->
+        <p class="dialog-text happy-text">Ура! Зачёт поставлен, котик счастлив!</p> <!-- Текст радости после согласия -->
+        <div class="dialog-actions"> <!-- Контейнер для кнопки закрытия -->
+          <button type="button" class="dialog-btn" data-cat-choice="close">Закрыть</button> <!-- Кнопка закрытия; data-cat-choice="close" говорит JavaScript закрыть диалог -->
+        </div> <!-- Закрывает контейнер кнопки закрытия -->
+      </div> <!-- Закрывает третий шаг диалога -->
+    </div> <!-- Закрывает карточку диалога -->
+  </dialog> <!-- Закрывает модальное окно -->
   <script src="{{ url_for('static', filename='script.js') }}"></script> <!-- Подключает JavaScript в конце body, когда все элементы уже созданы; url_for строит путь к static/script.js -->
 </body> <!-- Закрывает видимую часть документа -->
 </html> <!-- Закрывает корневой элемент страницы -->

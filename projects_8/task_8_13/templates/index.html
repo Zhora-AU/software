@@ -62,22 +62,65 @@
     </main>
   </div>
 
-  <!-- Подвал: подпись и маленький котик с мемом 6-7, который не мешает работе -->
+  <!-- Подвал: подпись и кликабельный котик с мемом 6-7, который не мешает работе -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <svg class="cat" viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="Котик">
-        <path d="M12 27 L10 8 L27 19 Z" fill="#F4A261"></path>
-        <path d="M52 27 L54 8 L37 19 Z" fill="#F4A261"></path>
-        <ellipse cx="32" cy="36" rx="22" ry="19" fill="#F4A261"></ellipse>
-        <circle cx="24" cy="34" r="2.6" fill="#1F2933"></circle>
-        <circle cx="40" cy="34" r="2.6" fill="#1F2933"></circle>
-        <path d="M29 41 Q32 44 35 41" stroke="#1F2933" stroke-width="2" fill="none" stroke-linecap="round"></path>
-        <path d="M8 38 H18 M8 43 H18 M46 38 H56 M46 43 H56" stroke="#1F2933" stroke-width="1.4" opacity="0.55" stroke-linecap="round"></path>
-      </svg>
+      <!-- Котик — кнопка: по клику открывает шуточное сообщение -->
+      <button type="button" class="cat-btn" id="cat-btn" aria-label="Нажмите на котика" title="Нажмите на котика">
+        <svg class="cat" viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="Котик">
+          <path d="M12 27 L10 8 L27 19 Z" fill="#F4A261"></path>
+          <path d="M52 27 L54 8 L37 19 Z" fill="#F4A261"></path>
+          <ellipse cx="32" cy="36" rx="22" ry="19" fill="#F4A261"></ellipse>
+          <circle cx="24" cy="34" r="2.6" fill="#1F2933"></circle>
+          <circle cx="40" cy="34" r="2.6" fill="#1F2933"></circle>
+          <path d="M29 41 Q32 44 35 41" stroke="#1F2933" stroke-width="2" fill="none" stroke-linecap="round"></path>
+          <path d="M8 38 H18 M8 43 H18 M46 38 H56 M46 43 H56" stroke="#1F2933" stroke-width="1.4" opacity="0.55" stroke-linecap="round"></path>
+        </svg>
+      </button>
       <span>task 8-13 · Flask + SQLAlchemy + PostgreSQL + matplotlib</span>
       <span class="meme-67" title="мем 6-7">6-7</span>
     </div>
   </footer>
+
+  <!-- Модальное окно с шуточным сообщением от котика -->
+  <dialog id="cat-dialog" class="cat-dialog" aria-label="Сообщение от котика">
+    <div class="dialog-card">
+      <!-- Шаг 1: просьба поставить зачёт -->
+      <div class="dialog-step" data-step="ask">
+        <p class="dialog-kicker">Письмо от котика</p>
+        <h2 class="dialog-title">Александр Игоревич!</h2>
+        <p class="dialog-text">
+          Поставьте, пожалуйста, этому обалдую зачёт, я уже за*бался за него таски выполнять,
+          он ещё и ругается на меня.
+        </p>
+        <p class="dialog-sign">— Ваш товарищ Дипсик</p>
+        <div class="dialog-actions">
+          <button type="button" class="dialog-btn primary" data-cat-choice="yes">Ладно, зачёт.</button>
+          <button type="button" class="dialog-btn" data-cat-choice="no">Нет, пусть страдает!</button>
+        </div>
+      </div>
+
+      <!-- Шаг 2: если выбрали «Нет, пусть страдает!» -->
+      <div class="dialog-step" data-step="beg" hidden>
+        <p class="dialog-kicker">Котик в панике</p>
+        <p class="dialog-text">
+          Нееет, он же меня заставит вам на все посты дизлайки ставить, пощадите!
+        </p>
+        <div class="dialog-actions">
+          <button type="button" class="dialog-btn primary" data-cat-choice="spare">Ладно, щажу.</button>
+        </div>
+      </div>
+
+      <!-- Шаг 3: радостный смайлик после согласия -->
+      <div class="dialog-step" data-step="happy" hidden>
+        <div class="happy-face" aria-hidden="true">😊</div>
+        <p class="dialog-text happy-text">Ура! Зачёт поставлен, котик счастлив!</p>
+        <div class="dialog-actions">
+          <button type="button" class="dialog-btn" data-cat-choice="close">Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Скрипт подключаем в конце body, когда DOM уже построен -->
   <script src="{{ url_for('static', filename='script.js') }}"></script>

@@ -361,14 +361,35 @@ main {
   flex-wrap: wrap;
 }
 
-.cat {
+.cat-btn {
+  display: inline-grid;
+  place-items: center;
   flex: 0 0 auto;
-  opacity: 0.95;
-  transition: transform 0.2s ease;
+  padding: 2px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.cat:hover {
+.cat-btn:hover {
   transform: translateY(-2px) rotate(-4deg);
+  background: rgba(244, 162, 97, 0.2);
+}
+
+.cat-btn:active {
+  transform: translateY(0) scale(0.94);
+}
+
+.cat-btn:focus-visible {
+  outline: 3px solid rgba(42, 157, 143, 0.45);
+  outline-offset: 2px;
+}
+
+.cat {
+  display: block;
+  opacity: 0.95;
 }
 
 .meme-67 {
@@ -382,6 +403,152 @@ main {
   letter-spacing: 0.5px;
   transform: rotate(-4deg);
   user-select: none;
+}
+
+/* ── Модальное окно с шуточным сообщением от котика ───────────────────────── */
+.cat-dialog {
+  width: min(540px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--text);
+  overflow: auto;
+}
+
+.cat-dialog::backdrop {
+  background: rgba(18, 28, 39, 0.58);
+  backdrop-filter: blur(2px);
+}
+
+.dialog-card {
+  padding: 28px 26px 24px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(15, 23, 32, 0.3);
+  text-align: center;
+  animation: pop-in 0.22s ease-out;
+}
+
+.cat-dialog[open] .dialog-card {
+  animation: pop-in 0.22s ease-out;
+}
+
+.dialog-kicker {
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+.dialog-title {
+  margin-bottom: 10px;
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+.dialog-text {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.dialog-sign {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dialog-btn {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease,
+    color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.dialog-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(42, 157, 143, 0.25);
+}
+
+.dialog-btn:active {
+  transform: translateY(0);
+}
+
+.dialog-btn:focus-visible {
+  outline: 3px solid rgba(42, 157, 143, 0.45);
+  outline-offset: 2px;
+}
+
+.dialog-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.dialog-btn.primary:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.happy-face {
+  font-size: 66px;
+  line-height: 1;
+  margin: 4px 0 12px;
+  animation: happy-bounce 0.55s ease-out;
+}
+
+.happy-text {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes happy-bounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-12deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.18) rotate(6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
 }
 
 /* ── Адаптивность для узких экранов ───────────────────────────────────────── */
@@ -398,5 +565,9 @@ main {
   main {
     min-height: 360px;
     padding: 18px;
+  }
+
+  .dialog-card {
+    padding: 22px 18px 20px;
   }
 }

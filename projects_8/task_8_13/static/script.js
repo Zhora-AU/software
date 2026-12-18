@@ -7,6 +7,9 @@
 const resultArea = document.getElementById("result-area");
 const actionButtons = document.querySelectorAll(".action-btn");
 const clearButton = document.getElementById("clear-btn");
+const catButton = document.getElementById("cat-btn");
+const catDialog = document.getElementById("cat-dialog");
+const catSteps = catDialog.querySelectorAll(".dialog-step");
 
 // Последний созданный blob-URL картинки — его нужно освобождать
 let currentChartUrl = null;
@@ -130,7 +133,51 @@ function clearResult() {
     '<p class="placeholder">← Нажмите кнопку слева, чтобы увидеть результат</p>';
 }
 
+// ── Шуточное сообщение от котика ─────────────────────────────────────────────
+// Показываем только один шаг диалога: ask, beg или happy
+function showCatStep(stepName) {
+  catSteps.forEach((step) => {
+    step.hidden = step.dataset.step !== stepName;
+  });
+}
+
+// Открываем диалог всегда с первого шага
+function openCatDialog() {
+  showCatStep("ask");
+  if (!catDialog.open) {
+    catDialog.showModal();
+  }
+}
+
 // ── Обработчики кликов ───────────────────────────────────────────────────────
+// Клик по котику открывает шуточное сообщение
+catButton.addEventListener("click", openCatDialog);
+
+// Кнопки внутри диалога и клик по затемнённому фону
+catDialog.addEventListener("click", (event) => {
+  // Клик мимо карточки (по фону) закрывает окно
+  if (event.target === catDialog) {
+    catDialog.close();
+    return;
+  }
+
+  // Ищем ближайшую кнопку с атрибутом data-cat-choice
+  const button = event.target.closest("[data-cat-choice]");
+  if (!button) {
+    return;
+  }
+
+  const choice = button.dataset.catChoice;
+
+  if (choice === "no") {
+    showCatStep("beg"); // «Нет, пусть страдает!» → просьба о пощаде
+  } else if (choice === "yes" || choice === "spare") {
+    showCatStep("happy"); // согласие → радостный смайлик
+  } else if (choice === "close") {
+    catDialog.close();
+  }
+});
+
 // Для всех кнопок, кроме «Очистить», читаем data-атрибуты
 actionButtons.forEach((button) => {
   if (button.id === "clear-btn") {
