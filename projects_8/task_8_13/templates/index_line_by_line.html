@@ -1,0 +1,67 @@
+<!DOCTYPE html> <!-- Объявляет браузеру, что документ написан на HTML5 -->
+<html lang="ru"> <!-- Корневой элемент страницы; lang="ru" сообщает, что язык содержимого русский -->
+<head> <!-- Служебная часть документа: кодировка, вкладка, стили; на экране не отображается -->
+  <meta charset="UTF-8"> <!-- Задаёт кодировку UTF-8, чтобы русский текст не превращался в кракозябры -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Делает страницу адаптивной под ширину экрана телефона -->
+  <title>Анализ цен · task 8-13</title> <!-- Текст, который показывается во вкладке браузера -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> <!-- Подключает внешний CSS; url_for сам строит путь к static/style.css -->
+</head> <!-- Закрывает служебную часть документа -->
+<body> <!-- Видимая часть страницы: всё, что видит пользователь -->
+  <header class="site-header"> <!-- Семантическая шапка страницы с названием дашборда -->
+    <div class="brand"> <!-- Обёртка для значка и текста, выстраивает их в ряд через flex -->
+      <span class="brand-mark" aria-hidden="true">₽</span> <!-- Декоративный значок рубля; aria-hidden скрывает его от скринридеров -->
+      <div> <!-- Контейнер для заголовка и подзаголовка -->
+        <h1>Анализ цен</h1> <!-- Главный заголовок страницы, один на весь документ -->
+        <p>Интерактивный дашборд по базе <code>student_task</code></p> <!-- Подзаголовок; тег code выделяет имя базы данных моноширинным шрифтом -->
+      </div> <!-- Закрывает контейнер заголовка и подзаголовка -->
+    </div> <!-- Закрывает блок brand -->
+  </header> <!-- Закрывает шапку страницы -->
+  <div class="layout"> <!-- Обёртка раскладки: CSS Grid делит её на сайдбар слева и результат справа -->
+    <aside class="controls" aria-label="Панель управления"> <!-- Семантическая боковая панель; aria-label объясняет её назначение -->
+      <section class="control-group"> <!-- Семантический раздел с группой кнопок статистики -->
+        <h2>Статистика</h2> <!-- Заголовок раздела статистики -->
+        <button type="button" class="action-btn" data-action="stat" data-metric="mean"> <!-- type="button" не отправляет форму; data-action и data-metric нужны JavaScript для запроса среднего -->
+          <span class="btn-icon" aria-hidden="true">Σ</span> Среднее <!-- Значок сигма и подпись кнопки; aria-hidden скрывает значок от скринридеров -->
+        </button> <!-- Закрывает кнопку «Среднее» -->
+        <button type="button" class="action-btn" data-action="stat" data-metric="median"> <!-- Кнопка статистики: data-action="stat", data-metric="median" -->
+          <span class="btn-icon" aria-hidden="true">M</span> Медиана <!-- Значок M и подпись кнопки «Медиана» -->
+        </button> <!-- Закрывает кнопку «Медиана» -->
+        <button type="button" class="action-btn" data-action="stat" data-metric="total"> <!-- Кнопка статистики: data-action="stat", data-metric="total" -->
+          <span class="btn-icon" aria-hidden="true">#</span> Количество <!-- Значок решётки и подпись кнопки «Количество» -->
+        </button> <!-- Закрывает кнопку «Количество» -->
+      </section> <!-- Закрывает раздел статистики -->
+      <section class="control-group"> <!-- Семантический раздел с группой кнопок графиков -->
+        <h2>Графики</h2> <!-- Заголовок раздела графиков -->
+        <button type="button" class="action-btn" data-action="chart" data-kind="histogram"> <!-- Кнопка графика: data-action="chart", data-kind="histogram" -->
+          <span class="btn-icon" aria-hidden="true">▥</span> Распределение цен <!-- Значок и подпись кнопки гистограммы -->
+        </button> <!-- Закрывает кнопку «Распределение цен» -->
+        <button type="button" class="action-btn" data-action="chart" data-kind="categories"> <!-- Кнопка графика: data-action="chart", data-kind="categories" -->
+          <span class="btn-icon" aria-hidden="true">▤</span> Средняя цена по категориям <!-- Значок и подпись кнопки столбчатой диаграммы по категориям -->
+        </button> <!-- Закрывает кнопку «Средняя цена по категориям» -->
+      </section> <!-- Закрывает раздел графиков -->
+      <button type="button" class="action-btn clear" id="clear-btn"> <!-- Кнопка очистки; id нужен, чтобы JavaScript нашёл её через getElementById -->
+        <span class="btn-icon" aria-hidden="true">⌫</span> Очистить <!-- Значок и подпись кнопки «Очистить» -->
+      </button> <!-- Закрывает кнопку «Очистить» -->
+    </aside> <!-- Закрывает боковую панель -->
+    <main id="result-area" aria-live="polite" aria-busy="false"> <!-- Главная область; id нужен для вставки результата, aria-live сообщает скринридеру об обновлении, aria-busy показывает состояние загрузки -->
+      <p class="placeholder">← Нажмите кнопку слева, чтобы увидеть результат</p> <!-- Начальная заглушка, которая показывается до первого клика -->
+    </main> <!-- Закрывает главную область -->
+  </div> <!-- Закрывает обёртку раскладки -->
+  <footer class="site-footer"> <!-- Семантический подвал страницы -->
+    <div class="footer-inner"> <!-- Внутренняя обёртка подвала: выстраивает котика, подпись и бейдж в ряд -->
+      <svg class="cat" viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="Котик"> <!-- Встроенная векторная картинка котика; role и aria-label делают её доступной -->
+        <path d="M12 27 L10 8 L27 19 Z" fill="#F4A261"></path> <!-- Рисует левое ухо котика треугольником -->
+        <path d="M52 27 L54 8 L37 19 Z" fill="#F4A261"></path> <!-- Рисует правое ухо котика треугольником -->
+        <ellipse cx="32" cy="36" rx="22" ry="19" fill="#F4A261"></ellipse> <!-- Рисует голову котика овалом -->
+        <circle cx="24" cy="34" r="2.6" fill="#1F2933"></circle> <!-- Рисует левый глаз котика -->
+        <circle cx="40" cy="34" r="2.6" fill="#1F2933"></circle> <!-- Рисует правый глаз котика -->
+        <path d="M29 41 Q32 44 35 41" stroke="#1F2933" stroke-width="2" fill="none" stroke-linecap="round"></path> <!-- Рисует улыбку котика кривой линией -->
+        <path d="M8 38 H18 M8 43 H18 M46 38 H56 M46 43 H56" stroke="#1F2933" stroke-width="1.4" opacity="0.55" stroke-linecap="round"></path> <!-- Рисует усы котика четырьмя линиями -->
+      </svg> <!-- Закрывает SVG-котика -->
+      <span>task 8-13 · Flask + SQLAlchemy + PostgreSQL + matplotlib</span> <!-- Текстовая подпись проекта -->
+      <span class="meme-67" title="мем 6-7">6-7</span> <!-- Маленький бейдж с мемом 6-7; title показывает подсказку при наведении -->
+    </div> <!-- Закрывает внутреннюю обёртку подвала -->
+  </footer> <!-- Закрывает подвал -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script> <!-- Подключает JavaScript в конце body, когда все элементы уже созданы; url_for строит путь к static/script.js -->
+</body> <!-- Закрывает видимую часть документа -->
+</html> <!-- Закрывает корневой элемент страницы -->

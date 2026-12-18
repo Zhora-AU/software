@@ -1,0 +1,402 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   task 8-13 — оформление дашборда
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Переменные темы ──────────────────────────────────────────────────────── */
+:root {
+  --bg: #f4f1ea;
+  --surface: #fffdf8;
+  --surface-soft: #f3f8f6;
+  --text: #1f2933;
+  --muted: #6b7280;
+  --accent: #2a9d8f;
+  --accent-dark: #1b6f65;
+  --danger: #c53b3b;
+  --danger-bg: #fff1f1;
+  --border: #e5e0d5;
+  --radius: 14px;
+  --shadow: 0 10px 28px rgba(31, 41, 51, 0.08);
+}
+
+/* ── Универсальный сброс ──────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Базовые стили страницы ───────────────────────────────────────────────── */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+button {
+  font: inherit;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  color: var(--accent-dark);
+  background: #eaf5f2;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+/* ── Шапка ────────────────────────────────────────────────────────────────── */
+.site-header {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  color: #fff;
+  padding: 20px clamp(16px, 4vw, 40px);
+  box-shadow: 0 4px 18px rgba(27, 111, 101, 0.25);
+}
+
+.brand {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.site-header h1 {
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+}
+
+.site-header p {
+  margin-top: 3px;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.site-header code {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ── Двухколоночная раскладка на CSS Grid ─────────────────────────────────── */
+.layout {
+  flex: 1;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 24px clamp(16px, 4vw, 40px);
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── Сайдбар с кнопками ───────────────────────────────────────────────────── */
+.controls {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.controls h2 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease,
+    color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border-radius: 6px;
+  background: rgba(42, 157, 143, 0.14);
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* :hover — эффект при наведении на кнопку */
+.action-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(42, 157, 143, 0.28);
+}
+
+.action-btn:hover .btn-icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.action-btn:active {
+  transform: translateY(0);
+}
+
+.action-btn:focus-visible {
+  outline: 3px solid rgba(42, 157, 143, 0.45);
+  outline-offset: 2px;
+}
+
+/* Кнопка «Очистить» — отдельный красный вариант */
+.action-btn.clear {
+  margin-top: auto;
+  background: #fff2f0;
+  border-color: #f1c6c1;
+  color: #9b2c2c;
+}
+
+.action-btn.clear .btn-icon {
+  background: rgba(197, 59, 59, 0.12);
+  color: #9b2c2c;
+}
+
+.action-btn.clear:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(197, 59, 59, 0.25);
+}
+
+.action-btn.clear:hover .btn-icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* ── Рабочая область результата ───────────────────────────────────────────── */
+main {
+  min-height: 470px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.placeholder {
+  margin: auto;
+  padding: 40px 12px;
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Числовая карточка статистики */
+.stat-card {
+  margin: auto;
+  width: min(440px, 100%);
+  padding: 32px 28px;
+  text-align: center;
+  background: var(--surface-soft);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stat-value {
+  margin-top: 10px;
+  font-size: clamp(36px, 7vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-note {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Блок с графиком */
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: auto;
+  width: 100%;
+}
+
+.chart-container img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.chart-container figcaption {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Состояние загрузки */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: auto;
+  padding: 40px 12px;
+  color: var(--muted);
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 4px solid #dbe9e5;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Состояние ошибки */
+.error-box {
+  margin: auto;
+  width: min(560px, 100%);
+  padding: 18px 20px;
+  color: #8f1f1f;
+  background: var(--danger-bg);
+  border: 1px solid #efb5b5;
+  border-left: 5px solid var(--danger);
+  border-radius: 10px;
+}
+
+.error-box strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+.error-box p {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* ── Подвал и котик с мемом 6-7 ───────────────────────────────────────────── */
+.site-footer {
+  padding: 14px clamp(16px, 4vw, 40px) 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-inner {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cat {
+  flex: 0 0 auto;
+  opacity: 0.95;
+  transition: transform 0.2s ease;
+}
+
+.cat:hover {
+  transform: translateY(-2px) rotate(-4deg);
+}
+
+.meme-67 {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--text);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  transform: rotate(-4deg);
+  user-select: none;
+}
+
+/* ── Адаптивность для узких экранов ───────────────────────────────────────── */
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .controls {
+    position: static;
+  }
+
+  main {
+    min-height: 360px;
+    padding: 18px;
+  }
+}

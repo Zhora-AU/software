@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анализ цен · task 8-13</title>
+  <!-- url_for подставляет правильный путь к файлу из папки static/ -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Шапка страницы: название и короткое пояснение -->
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">₽</span>
+      <div>
+        <h1>Анализ цен</h1>
+        <p>Интерактивный дашборд по базе <code>student_task</code></p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Двухколоночная раскладка: слева кнопки, справа результат -->
+  <div class="layout">
+    <!-- Боковая панель управления -->
+    <aside class="controls" aria-label="Панель управления">
+      <!-- Семантический блок кнопок статистики -->
+      <section class="control-group">
+        <h2>Статистика</h2>
+        <!-- data-action и data-metric читает script.js при клике -->
+        <button type="button" class="action-btn" data-action="stat" data-metric="mean">
+          <span class="btn-icon" aria-hidden="true">Σ</span> Среднее
+        </button>
+        <button type="button" class="action-btn" data-action="stat" data-metric="median">
+          <span class="btn-icon" aria-hidden="true">M</span> Медиана
+        </button>
+        <button type="button" class="action-btn" data-action="stat" data-metric="total">
+          <span class="btn-icon" aria-hidden="true">#</span> Количество
+        </button>
+      </section>
+
+      <!-- Семантический блок кнопок графиков -->
+      <section class="control-group">
+        <h2>Графики</h2>
+        <!-- data-kind задаёт, какой график попросить у /api/chart/<kind> -->
+        <button type="button" class="action-btn" data-action="chart" data-kind="histogram">
+          <span class="btn-icon" aria-hidden="true">▥</span> Распределение цен
+        </button>
+        <button type="button" class="action-btn" data-action="chart" data-kind="categories">
+          <span class="btn-icon" aria-hidden="true">▤</span> Средняя цена по категориям
+        </button>
+      </section>
+
+      <!-- Кнопка возврата к начальному состоянию -->
+      <button type="button" class="action-btn clear" id="clear-btn">
+        <span class="btn-icon" aria-hidden="true">⌫</span> Очистить
+      </button>
+    </aside>
+
+    <!-- Главная область: сюда JavaScript вставляет ответы сервера -->
+    <main id="result-area" aria-live="polite" aria-busy="false">
+      <p class="placeholder">← Нажмите кнопку слева, чтобы увидеть результат</p>
+    </main>
+  </div>
+
+  <!-- Подвал: подпись и маленький котик с мемом 6-7, который не мешает работе -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <svg class="cat" viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="Котик">
+        <path d="M12 27 L10 8 L27 19 Z" fill="#F4A261"></path>
+        <path d="M52 27 L54 8 L37 19 Z" fill="#F4A261"></path>
+        <ellipse cx="32" cy="36" rx="22" ry="19" fill="#F4A261"></ellipse>
+        <circle cx="24" cy="34" r="2.6" fill="#1F2933"></circle>
+        <circle cx="40" cy="34" r="2.6" fill="#1F2933"></circle>
+        <path d="M29 41 Q32 44 35 41" stroke="#1F2933" stroke-width="2" fill="none" stroke-linecap="round"></path>
+        <path d="M8 38 H18 M8 43 H18 M46 38 H56 M46 43 H56" stroke="#1F2933" stroke-width="1.4" opacity="0.55" stroke-linecap="round"></path>
+      </svg>
+      <span>task 8-13 · Flask + SQLAlchemy + PostgreSQL + matplotlib</span>
+      <span class="meme-67" title="мем 6-7">6-7</span>
+    </div>
+  </footer>
+
+  <!-- Скрипт подключаем в конце body, когда DOM уже построен -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
